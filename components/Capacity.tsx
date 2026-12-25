@@ -17,8 +17,8 @@ export function Capacity() {
         </div>
       </div>
       {/* What the number counts: larvae in a rearing tank. */}
-      <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[38%]">
-        <Image src="/images/post-larvae.jpg" alt="Shrimp post-larvae swimming in blue hatchery water" fill quality={85} sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover lg:rounded-l-3xl" />
+      <div data-image-reveal className="relative h-72 overflow-hidden sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[38%] lg:rounded-l-3xl">
+        <Image src="/images/post-larvae.jpg" alt="Shrimp post-larvae swimming in blue hatchery water" fill quality={85} sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
       </div>
     </section>
   );

@@ -32,7 +32,7 @@ export function PostLarvae() {
             </div>
           </li>
           {benefits.map((b) => (
-            <li key={b.title} className="rounded-3xl border border-line bg-white p-8 shadow-card transition-colors duration-300 hover:border-royal/50">
+            <li key={b.title} className="card-hover rounded-3xl border border-line bg-white p-8 shadow-card">
               <h3 className="heading-4">{b.title}</h3>
               <p className="mt-3 leading-7">{b.text}</p>
             </li>

@@ -14,7 +14,7 @@ export function BmcHero() {
           priority
           sizes="(min-width: 1024px) 100vw, 165vw"
           quality={85}
-          className="object-cover object-[11%_0%] lg:object-[50%_34%]"
+          className="hero-zoom object-cover object-[11%_0%] lg:object-[50%_34%]"
         />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-navy to-navy/0 lg:hidden" />
       </div>

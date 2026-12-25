@@ -12,7 +12,7 @@ export function AboutHero() {
         priority
         sizes="100vw"
         quality={85}
-        className="object-cover object-[35%_45%]"
+        className="hero-zoom object-cover object-[35%_45%]"
       />
       <div aria-hidden className="absolute inset-0 bg-navy/20" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-navy via-navy/70 via-50% to-navy/0" />

@@ -11,7 +11,7 @@ export function WhyHero() {
         priority
         sizes="100vw"
         quality={85}
-        className="object-cover object-[65%_30%] lg:object-[50%_25%]"
+        className="hero-zoom object-cover object-[65%_30%] lg:object-[50%_25%]"
       />
       <div aria-hidden className="absolute inset-0 bg-navy/50 lg:bg-royal/25" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-navy via-navy/75 via-55% to-navy/0" />

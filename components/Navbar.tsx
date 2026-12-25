@@ -8,8 +8,16 @@ import { company, contactHref, navigation } from "@/lib/content";
 /** `current` is the href of the page being viewed, as written in `navigation`. */
 export function Navbar({ current }: { current: string }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -43,7 +51,7 @@ export function Navbar({ current }: { current: string }) {
   return (
     <header ref={header} className="sticky top-2 z-50 px-3 py-2 sm:px-6 lg:px-8">
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="fixed inset-0 overflow-y-auto bg-white xl:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="menu-fade fixed inset-0 overflow-y-auto bg-white xl:hidden">
           <div className="shell flex min-h-full flex-col pb-8 pt-32">
             {navigation.map((item, i) => (
               <Link
@@ -51,10 +59,11 @@ export function Navbar({ current }: { current: string }) {
                 href={item.href}
                 aria-current={item.href === current ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="hero-rise border-b border-line py-3 font-display text-2xl font-semibold text-navy aria-[current]:text-royal"
+                className="hero-rise flex items-center justify-between border-b border-line py-3 font-display text-2xl font-semibold text-navy transition-colors duration-300 aria-[current]:text-royal"
                 style={{ animationDelay: `${i * 50}ms` }}
               >
                 {item.label}
+                {item.href === current && <span aria-hidden className="size-2 rounded-full bg-royal" />}
               </Link>
             ))}
             <Link href={contactHref} onClick={() => setOpen(false)} className="btn btn-royal mt-8">Contact Us</Link>
@@ -62,7 +71,11 @@ export function Navbar({ current }: { current: string }) {
         </nav>
       )}
 
-      <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-6 rounded-full border border-line bg-white/95 px-5 shadow-bar backdrop-blur-md sm:px-8 lg:px-10">
+      <div
+        className={`relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-6 rounded-full border bg-white/95 px-5 backdrop-blur-md transition-[border-color,box-shadow] duration-300 sm:px-8 lg:px-10 ${
+          scrolled ? "border-royal/15 shadow-bar" : "border-line shadow-card"
+        }`}
+      >
         <Link href="/" onClick={() => setOpen(false)} aria-label={`${company.name}, home`} className="shrink-0">
           <Image src="/logo.png" alt="Sapthagiri" width={1543} height={422} priority sizes="200px" className="h-11 w-auto lg:h-13" />
         </Link>
@@ -78,7 +91,7 @@ export function Navbar({ current }: { current: string }) {
               {item.label}
               <span
                 aria-hidden
-                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-royal transition-transform duration-500 ease-settle group-hover:scale-x-100 group-aria-[current]:scale-x-100"
+                className="absolute inset-x-0 bottom-2.5 h-0.5 origin-left scale-x-0 rounded-full bg-royal transition-transform duration-500 ease-settle group-hover:scale-x-100 group-aria-[current]:scale-x-100"
               />
             </Link>
           ))}

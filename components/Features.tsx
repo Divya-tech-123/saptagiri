@@ -14,7 +14,7 @@ export function Features() {
           {features.items.map((f) => (
             <li
               key={f.title}
-              className="group rounded-3xl border border-line bg-white p-2 shadow-card transition-colors duration-300 hover:border-royal/50 md:max-xl:last:col-span-2 md:max-xl:last:grid md:max-xl:last:grid-cols-2 md:max-xl:last:items-center"
+              className="group card-hover rounded-3xl border border-line bg-white p-2 shadow-card md:max-xl:last:col-span-2 md:max-xl:last:grid md:max-xl:last:grid-cols-2 md:max-xl:last:items-center"
             >
               <Photo src={f.image} alt={f.alt} position={f.position} sizes="(min-width: 1280px) 31vw, (min-width: 768px) 47vw, 94vw" className="aspect-[3/2]" radius="rounded-2xl" zoom />
               <div className="px-5 pb-7 pt-6">

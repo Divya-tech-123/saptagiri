@@ -43,7 +43,7 @@ export function Hero() {
             sizes="100vw"
             quality={85}
             style={{ objectPosition: slide.position }}
-            className={`object-cover transition-opacity duration-[1400ms] ease-settle ${i === index ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover transition-[opacity,transform] duration-[1800ms] ease-settle ${i === index ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
           />
         ) : null,
       )}
@@ -58,13 +58,14 @@ export function Hero() {
             <a href="#contact" className="btn btn-ghost">Contact Us</a>
           </div>
         </div>
-        <div className="hero-rise hero-rise-3 col-span-3 col-start-10 hidden lg:block">
+        <div className="hero-rise hero-rise-3 group col-span-3 col-start-10 hidden lg:block">
           <Photo
             src="/images/broodstock.jpg"
             alt="Adult vannamei shrimp, seen close up"
             sizes="23vw"
-            className="aspect-[4/5] border-4 border-white"
+            className="aspect-[4/5] border-4 border-white shadow-card"
             position="50% 45%"
+            zoom
           />
         </div>
 

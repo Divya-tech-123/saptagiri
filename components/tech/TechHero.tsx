@@ -11,7 +11,7 @@ export function TechHero() {
         priority
         sizes="100vw"
         quality={85}
-        className="object-cover object-[45%_45%]"
+        className="hero-zoom object-cover object-[45%_45%]"
       />
       <div aria-hidden className="absolute inset-0 bg-linear-to-t from-navy via-navy/55 via-50% to-navy/0" />
 

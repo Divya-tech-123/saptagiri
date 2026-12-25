@@ -15,6 +15,7 @@ export function Diagnostics() {
             radius="rounded-2xl"
             position="35% 50%"
             zoom
+            reveal
           />
           <div className="flex flex-col justify-center p-5 py-10 sm:p-10 lg:col-span-5 xl:p-14">
             <div data-reveal><SectionIntro number="03" heading={diagnostics.heading} text={diagnostics.text} dark /></div>

@@ -37,6 +37,7 @@ export function Motion({ children }: { children: React.ReactNode }) {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-image-reveal]").forEach((el) => {
+        const img = el.querySelector("img");
         gsap.fromTo(
           el,
           { clipPath: "inset(100% 0% 0% 0% round 24px)" },
@@ -48,6 +49,19 @@ export function Motion({ children }: { children: React.ReactNode }) {
             scrollTrigger: { trigger: el, start: "top 85%", once: true },
           },
         );
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.07 },
+            {
+              scale: 1,
+              duration: 1.4,
+              ease: "expo.out",
+              clearProps: "transform",
+              scrollTrigger: { trigger: el, start: "top 85%", once: true },
+            },
+          );
+        }
       });
 
       gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {

@@ -21,7 +21,7 @@ export function Leadership() {
 
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-8 lg:gap-8 xl:grid-cols-4" data-reveal-group>
           {team.map((person) => (
-            <li key={person.name} className="group rounded-3xl border border-line bg-white p-2 shadow-card transition-colors duration-300 hover:border-royal/50">
+            <li key={person.name} className="group card-hover rounded-3xl border border-line bg-white p-2 shadow-card">
               <Photo src={person.image} alt={`Portrait of ${person.name}`} sizes="(min-width: 1280px) 23vw, (min-width: 640px) 46vw, 95vw" className="aspect-[4/5]" radius="rounded-2xl" zoom />
               <div className="px-4 pb-6 pt-6">
                 <h3 className="heading-4">{person.name}</h3>

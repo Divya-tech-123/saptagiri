@@ -41,7 +41,7 @@ export function Facility() {
           {facility.systems.map((s) => {
             const Icon = icons[s.icon];
             return (
-              <li key={s.title} className="flex flex-col gap-6 rounded-3xl border border-line p-7 shadow-card transition-colors duration-300 hover:border-royal/50 sm:flex-row lg:p-9">
+              <li key={s.title} className="card-hover flex flex-col gap-6 rounded-3xl border border-line p-7 shadow-card sm:flex-row lg:p-9">
                 <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-mist text-royal">
                   <Icon size={32} weight="light" aria-hidden />
                 </span>

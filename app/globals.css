@@ -59,13 +59,21 @@
       transition-colors duration-300 placeholder:text-body/70 hover:border-royal/50;
   }
   .field[aria-invalid="true"] { @apply border-red-700; }
+
+  .card-hover {
+    @apply transition-[border-color,box-shadow,transform] duration-500 ease-settle hover:-translate-y-1 hover:border-royal/40 hover:shadow-[0_16px_40px_-16px_rgb(18_53_104/0.24)];
+  }
 }
 
 /* Hero copy enters in CSS so it never waits for JavaScript. */
 .hero-rise { animation: rise 900ms var(--ease-settle) both; }
 .hero-rise-2 { animation-delay: 120ms; }
 .hero-rise-3 { animation-delay: 220ms; }
+.hero-zoom { animation: hero-zoom 1800ms var(--ease-settle) both; }
+.menu-fade { animation: menu-fade 280ms var(--ease-settle) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes hero-zoom { from { transform: scale(1.045); } }
+@keyframes menu-fade { from { opacity: 0; } }
 
 /* Page titles slide up from behind a line. */
 .text-reveal { overflow: hidden; padding-bottom: 0.25em; margin-bottom: -0.25em; }

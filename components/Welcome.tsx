@@ -6,13 +6,15 @@ export function Welcome() {
   return (
     <section className="section">
       <div className="shell grid-12 items-center gap-y-12">
-        <div className="col-span-12 lg:col-span-7" data-reveal>
+        <div className="group col-span-12 lg:col-span-7">
           <Photo
             src="/images/hatchery-tank.jpg"
             alt="Large circular rearing tank inside a Sapthagiri hatchery hall"
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="aspect-[4/3] lg:aspect-[8/9] xl:aspect-square"
             position="42% 60%"
+            zoom
+            reveal
           />
         </div>
         <div className="col-span-12 lg:col-span-5 lg:pl-6 xl:pl-10" data-reveal-group>
