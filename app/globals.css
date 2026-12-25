@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #204c9b;
+  --color-royal-deep: #1a3f82;
+  --color-navy: #123568;
+  --color-mist: #eaf2fa;
+  --color-grey: #f5f7fa;
+  --color-sky: #cfe0f6;
+  --color-line: #d8e3f2;
+  --color-body: #465a78;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgb(18 53 104 / 0.04), 0 12px 32px -16px rgb(18 53 104 / 0.18);
+  --shadow-bar: 0 10px 36px -14px rgb(18 53 104 / 0.3);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+  body { @apply bg-white font-sans text-base text-body antialiased; }
+  .font-display, h1, h2, h3 { font-variant-numeric: lining-nums; }
+  h1, h2, h3 { @apply font-display font-semibold text-navy; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-royal); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: white; }
+  ::selection { background: var(--color-royal); color: white; }
+}
+
+/* One frame for every section: 12 columns inside a 1440px maximum. */
+@utility shell { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
+@utility grid-12 { @apply grid grid-cols-12 gap-x-6 lg:gap-x-8; }
+@utility section { @apply py-20 md:py-24 lg:py-32; }
+
+@utility heading-1 { @apply text-4xl leading-none tracking-tight sm:text-5xl xl:text-6xl; }
+@utility heading-2 { @apply text-4xl leading-none tracking-tight md:text-5xl lg:text-6xl; }
+@utility heading-3 { @apply text-3xl leading-9 lg:text-4xl lg:leading-10; }
+@utility heading-4 { @apply text-2xl leading-8; }
+@utility lead { @apply text-lg leading-8; }
+
+@layer components {
+  /* The capsule comes from the outline around the wordmark in the logo. */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border px-7 py-3 text-base font-semibold
+      transition-[background-color,border-color,color,transform] duration-300 ease-settle active:scale-[0.98];
+  }
+  .btn-royal { @apply border-royal bg-royal text-white hover:border-navy hover:bg-navy; }
+  .btn-white { @apply border-white bg-white text-navy hover:border-sky hover:bg-sky; }
+  .btn-ghost { @apply border-white/60 text-white hover:border-white hover:bg-white/15; }
+
+  .text-link {
+    @apply font-semibold text-royal underline decoration-sky decoration-2 underline-offset-[6px]
+      transition-colors duration-300 hover:text-navy hover:decoration-royal;
+  }
+  .field {
+    @apply mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-navy
+      transition-colors duration-300 placeholder:text-body/70 hover:border-royal/50;
+  }
+  .field[aria-invalid="true"] { @apply border-red-700; }
+}
+
+/* Hero copy enters in CSS so it never waits for JavaScript. */
+.hero-rise { animation: rise 900ms var(--ease-settle) both; }
+.hero-rise-2 { animation-delay: 120ms; }
+.hero-rise-3 { animation-delay: 220ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Page titles slide up from behind a line. */
+.text-reveal { overflow: hidden; padding-bottom: 0.25em; margin-bottom: -0.25em; }
+.text-reveal > * { display: block; animation: text-reveal 1100ms var(--ease-settle) both; }
+@keyframes text-reveal { from { transform: translateY(110%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+}
