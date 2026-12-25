@@ -41,7 +41,7 @@ export function Navbar({ current }: { current: string }) {
   const bar = "h-0.5 w-5 rounded-full bg-navy transition-transform duration-500 ease-settle";
 
   return (
-    <header ref={header} className="sticky top-0 z-50 border-b border-line bg-white shadow-bar">
+    <header ref={header} className="sticky top-2 z-50 px-3 py-2 sm:px-6 lg:px-8">
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="fixed inset-0 overflow-y-auto bg-white xl:hidden">
           <div className="shell flex min-h-full flex-col pb-8 pt-32">
@@ -62,7 +62,7 @@ export function Navbar({ current }: { current: string }) {
         </nav>
       )}
 
-      <div className="shell relative flex h-20 items-center justify-between gap-6">
+      <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-6 rounded-full border border-line bg-white/95 px-5 shadow-bar backdrop-blur-md sm:px-8 lg:px-10">
         <Link href="/" onClick={() => setOpen(false)} aria-label={`${company.name}, home`} className="shrink-0">
           <Image src="/logo.png" alt="Sapthagiri" width={1543} height={422} priority sizes="200px" className="h-11 w-auto lg:h-13" />
         </Link>
